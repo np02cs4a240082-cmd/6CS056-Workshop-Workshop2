@@ -7,6 +7,10 @@ use App\Http\Controllers\CourseController;
 use App\Http\Controllers\StudentController;
 
 // Home page
+Route::get('/dashboard', function () {
+    return redirect()->route('courses.index');
+})->middleware('auth')->name('dashboard');
+
 Route::get('/', function () {
     return view('welcome');
 });
